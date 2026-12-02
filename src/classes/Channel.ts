@@ -346,6 +346,14 @@ export class Channel {
   }
 
   /**
+   * Limite de pessoas na chamada deste canal de voz (quem tem ManageChannel ignora).
+   * Sem limite: undefined.
+   */
+  get maxVoiceUsers(): number | undefined {
+    return this.#collection.getUnderlyingObject(this.id).voice?.maxUsers;
+  }
+
+  /**
    * URL to the channel icon
    */
   get iconURL(): string | undefined {
