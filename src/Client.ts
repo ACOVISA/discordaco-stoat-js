@@ -107,6 +107,11 @@ export type Events = {
   emojiDelete: [emoji: HydratedEmoji];
 
   userSlowmodes: [];
+
+  /** A API moveu a pessoa logada de sala de voz: `token` vale poucos segundos. */
+  userMoveVoiceChannel: [
+    movimento: { node: string; from: string; to: string; token: string },
+  ];
 };
 
 /**
