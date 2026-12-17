@@ -239,6 +239,23 @@ export class User {
       permissions |= UserPermission.Access | UserPermission.ViewProfile;
     }
 
+    // Discordaço (spec 0013 da API, 0027 do web): quem divide ao menos um servidor
+    // pode conversar sem ser amigo. Só servidor (grupo e DM não contam) e só entre
+    // pessoas; bot segue a regra de cima. Espelha `calculate_user_permissions` da API
+    // com `api.users.dm_between_server_members` ligada.
+    if (
+      !this.#collection.client.user?.bot &&
+      !this.bot &&
+      this.#collection.client.serverMembers.find(
+        (member) => member.id.user === this.id,
+      )
+    ) {
+      permissions |=
+        UserPermission.Access |
+        UserPermission.ViewProfile |
+        UserPermission.SendMessage;
+    }
+
     return permissions;
   }
 
